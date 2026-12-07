@@ -18,7 +18,7 @@ The demo uses mUSDC, the devnet collateral. Matchday creates a browser play wall
 To use your own wallet, select **Connect Solflare** in the top-right corner. **Me → Wallet**
 shows the active address and balance. **Become a curator** is available under **Me**.
 
-Built for the Solana **Perps and Prediction Markets** hackathon in December 2026.
+We built Matchday for the Solana **Perps and Prediction Markets** hackathon in December 2026. The [Built with](#built-with) section credits the open-source components used in the project.
 
 ---
 
@@ -93,27 +93,68 @@ Team B. A player who doesn't play scores 0. No free-text questions, no human jud
 
 ## Why the pm-AMM
 
-The pm-AMM ([Moallemi & Robinson, Paradigm 2024](https://www.paradigm.xyz/2024/11/pm-amm))
-assumes a specific kind of outcome: the result is the **sign of a "score" that moves like a
-Gaussian random walk until a deadline**, and the YES price is
-`Φ(score / σ√(T − t))`. FPL matchups fit that assumption unusually well.
+The pm-AMM models a binary outcome as the sign of a score at a deadline. If the current
+score difference is `s` and the remaining change has standard deviation `σ√(T − t)`, the
+model gives YES a price of `Φ(s / (σ√(T − t)))`. In Matchday the score is **Team A’s FPL
+points minus Team B’s points**. Matchday uses player projections to set the opening price.
+Once the market opens, the pool quotes against its reserves and traders can act on what
+happens on the pitch. [Moallemi & Robinson, *The pm-AMM*](https://www.paradigm.xyz/2024/11/pm-amm)
 
-### Why point differences fit the model
+### 1. Why model the difference between two teams?
 
-The outcome depends on **Team A’s points minus Team B’s points**. In our 2026/27 gameweek 1–13
-sample, individual player scores had a skew of 1.63. Differences between the top player pairs
-had a skew of 0.02, and differences between manager pairs had a skew of 0.06. These observations
-support using a more symmetric model for score differences. Skew alone cannot establish the
-shape of the tails or the calibration of an individual matchup.
+We measured skew on real FPL data from gameweeks 1–13 of the 2026/27 season.
 
-### Why a curator can open a market
+| Quantity | Skew | What we saw |
+|---|---:|---|
+| One player’s points | 1.63 | Many low scores, with an occasional big haul pulling the distribution to the right |
+| Player A − player B (top pairs) | 0.02 | The differences in this sample were much more symmetric |
+| Manager A − manager B | 0.06 | The same pattern held across whole teams |
 
-A curator can supply the opening liquidity for a question that might attract only a handful of
-fans. The first trader can get a two-sided quote without waiting for someone to post an order.
-The dynamic pm-AMM scales effective liquidity with the square root of the remaining time.
-This fits a gameweek where uncertainty falls as players finish their fixtures, although a red
-card or a late goal can still change the outlook abruptly. The curator bears trading losses and
-can earn fees. Their eventual return depends on trades, liquidity and the result.
+Consider “Will Haaland score more than 10?” A rare hat-trick matters a great deal to that
+question. In Template Five versus Differential Five, the outcome is a **difference of sums**.
+Both teams have players who can return two points or produce a haul. Shared players at equal
+weight cancel exactly. The measured symmetry is one reason to use a Gaussian approximation
+for the point difference. Testing the tails or the accuracy of the opening odds would require
+more than a skew statistic.
+
+### 2. How the score changes over a gameweek
+
+A gameweek’s points arrive in steps spread over several days and fixtures. A Friday goal can
+put one side ahead while the other still has four players to play. By Monday night, the same
+lead can be much harder to overturn. This is the intuition behind modelling the remaining
+score change as a random walk over a shrinking time horizon.
+
+The dynamic pm-AMM scales effective liquidity as `L = L₀·√(T − t)`. With a quarter of the
+original time left, effective liquidity is half its initial level. The pool is deeper early
+in the week. Later, a trade can move the price further as fewer fixtures remain undecided.
+
+### 3. What happens to the curator’s liquidity?
+
+As a binary market approaches resolution, better-informed traders can buy the winning token
+from the pool and leave it holding more of the losing token. A passive constant-product pool
+can lose much of its value this way. The dynamic pm-AMM reduces the liquidity exposed as
+expiry approaches and releases outcome tokens to liquidity providers over time.
+
+The paper studies this cost through **loss-versus-rebalancing**, the trading loss measured
+against a portfolio rebalanced at fair prices. In its fee-free Gaussian model, the dynamic
+schedule spreads expected losses over the market’s life. The paper’s worked result is an
+expected loss of half the initial wealth by expiry under those assumptions.
+
+That matters to Matchday because **the curator is the first LP**. A curator seeding 25 mUSDC
+gets the first trader a quote on both sides. Their actual return depends on trading, the
+winning outcome, residual tokens and fees. Matchday’s fee ledger also rewards the curator
+for keeping that seed in the market. [Curator and LP fees](#fees-the-50--40--10-split)
+
+### 4. Where the liquidity sits
+
+The pm-AMM concentrates more liquidity around 50%, where YES and NO are similarly priced,
+and less at the extremes. That suits a curator comparing two
+competitive lineups. Near even odds, greater depth lets fans take opposing
+positions with less price impact.
+
+Matchday still opens a lopsided matchup at its estimated odds. In the recorded demo, the
+popular Template Five opened around 11¢ and Differential Five around 89¢. Popularity made
+the matchup interesting, while projected points determined its opening price.
 
 ### The alternatives, side by side
 
@@ -121,7 +162,7 @@ can earn fees. Their eventual return depends on trades, liquidity and the result
 |---|---|
 | **Order book** (CLOB) | Needs professional market makers on every market. Hundreds of curator matchups a week will never get quotes; most books would be empty. |
 | **LMSR** | Fixed liquidity parameter, and the subsidiser's worst-case loss is built in. No natural way to thin liquidity as fixtures finish. |
-| **CPMM** (x·y=k) | Its constant-product curve has no built-in gameweek deadline. |
+| **CPMM** (x·y=k) | Its constant-product curve spreads liquidity across the price range and keeps quoting as expiry approaches. In a binary market the pool can end up holding mostly the losing token. |
 | **Parimutuel pool** | No live price and no exit: you can't sell when your player is subbed off at half time. No price discovery during the gameweek. |
 | **pm-AMM** | Uses a score-difference model and time-dependent liquidity. The curator’s deposit makes the first quote tradable. |
 
@@ -136,6 +177,12 @@ reason we build team-vs-team rather than single-player markets.
 The curator funds the opening pool with at least 25 mUSDC by default and pays the SOL creation
 cost. Matchday estimates that cost before signing. The deposit gives the first trader liquidity
 and makes the curator eligible for a share of fees.
+
+There is a practical reason for asking the curator to seed it. The person proposing
+“five cheap defenders versus Bruno and Palmer” may already have an audience for that debate.
+They can give those fans a tradable market immediately. If few people trade, the curator
+still bears the creation cost and liquidity risk. If the matchup draws sustained trading,
+the curator shares in the fees that activity generates.
 
 ### One transaction, two signers, three jobs
 
@@ -170,6 +217,12 @@ Why it's built this way:
 - **Creation costs are quoted before signing.** The API uses a simulation and account rent to
   estimate the SOL reimbursement, then adds a 5,000-lamport buffer. The curator is the transaction
   fee payer. The keeper signs the transaction containing the quoted reimbursement and seed.
+- **Both signers approve the same costs.** Before broadcasting, the API checks the returned
+  transaction against the one the keeper signed and verifies the curator’s signature. Changing
+  the seed or reimbursement changes the signed message.
+- **The stock PREDICT program supports both roles.** The keeper signs `initialize_market` as
+  authority, and the curator signs `deposit_liquidity` as the LP. Combining the instructions
+  lets the curator fund the market and leaves resolution with the keeper.
 
 **Anyone can deepen a market** too: the market page has an *Add liquidity* panel with an
 estimated pool share (the SDK's `simulateLpDeposit`) and plain risk wording. LPs can withdraw
@@ -294,7 +347,7 @@ The settlement runner compares finalised fixture scores with FPL and validates T
 ## Why Solana
 
 - **Small trades make sense.** A fan risking 2 USDC on their argument can't pay a dollar in gas.
-- **Trade receipts** let a fan verify the execution on Solana and find the shares in their wallet.
+- **Fast confirmation matters during matches.** A fan reacting to a goal can place a trade, check its receipt on Solana and see the shares in their wallet while the game is still under way.
 - **Network profiles** configure the RPC, collateral mint and program ID. The public hackathon app uses devnet.
 
 - **Sports data lives on-chain here.** TxLINE posts match data roots to Solana, which is what
