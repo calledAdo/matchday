@@ -117,6 +117,8 @@ weight cancel exactly. The measured symmetry is one reason to use a Gaussian app
 for the point difference. Testing the tails or the accuracy of the opening odds would require
 more than a skew statistic.
 
+See the [pm-AMM matchup tests and results](research/pm-amm-fit/).
+
 ### 2. How the score changes over a gameweek
 
 A gameweek’s points arrive in steps spread over several days and fixtures. A Friday goal can
