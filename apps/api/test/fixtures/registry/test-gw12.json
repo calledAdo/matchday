@@ -1,0 +1,87 @@
+[
+  {
+    "specId": "gw12:clash:68-411",
+    "marketId": 236220716510848,
+    "marketPda": "GFfmav7m5xfRwkYs4PgHZQmTp5aS2m6JtPiimZFk1QQH",
+    "question": "GW12: Tavernier outscores Haaland?",
+    "kind": "captain_clash",
+    "circle": "global",
+    "initialPriceBps": 5000,
+    "endTs": 1796322583,
+    "endTsOnChain": 1796322584,
+    "seedUsdc": 10,
+    "createdAt": "2026-12-03T18:23:46.321Z",
+    "txSig": "3GFWzCdm2Jjn8wz6hNkWb8KDpnsVs6AuEzFVFSAUJg3L4wojk5yzXypu9JTMwpcpf1yJSJuWZ4MAzbcsjH38XUkb",
+    "proposal": {
+      "side": "yes",
+      "at": "2026-12-03T18:35:31.630Z",
+      "finalAt": "2026-12-03T18:36:31.630Z",
+      "snapshotSha256": "431098898196917794fee865992ac2a211d8c00f90d0540d53c9c04c3394b55b",
+      "snapshotFile": "data/snapshots/gw12/gw12_clash_68-411.json",
+      "evidence": {
+        "player_68_points": 10,
+        "player_411_points": 9,
+        "rule": "a > b strictly, tie is NO"
+      },
+      "txline": {
+        "proven": true,
+        "why": "2/2 proven",
+        "fixtures": [
+          {
+            "fplFixtureId": 115,
+            "txFixtureId": 18147060,
+            "finalised": true,
+            "seq": 1216,
+            "finalisedTs": 1795968469078,
+            "txGoals": {
+              "home": 1,
+              "away": 2
+            },
+            "fplGoals": {
+              "home": 1,
+              "away": 2
+            },
+            "goalsMatch": true,
+            "fixtureProof": {
+              "validated": true,
+              "unitsConsumed": 269310,
+              "rootsPda": "Ey3vNHAGAY7wQQYjzTDViNqYQYFz4jvtUqgLmzhZq2Yb",
+              "snapshotTs": 1795953600000
+            },
+            "ok": true
+          },
+          {
+            "fplFixtureId": 111,
+            "txFixtureId": 18146967,
+            "finalised": true,
+            "seq": 969,
+            "finalisedTs": 1795977125673,
+            "txGoals": {
+              "home": 2,
+              "away": 2
+            },
+            "fplGoals": {
+              "home": 2,
+              "away": 2
+            },
+            "goalsMatch": true,
+            "fixtureProof": {
+              "validated": true,
+              "unitsConsumed": 269347,
+              "rootsPda": "Ey3vNHAGAY7wQQYjzTDViNqYQYFz4jvtUqgLmzhZq2Yb",
+              "snapshotTs": 1795953600000
+            },
+            "ok": true
+          }
+        ],
+        "skipped": []
+      },
+      "revision": 0
+    },
+    "resolved": {
+      "side": "yes",
+      "txSig": "vB9JnSkDaeiqbMSRTzx9Bqrf4ksSFcN9ZJub2NH14ArMtVbDZc6qJGE1EZioSizZqEhHGzUxKJJ5rUnzAAbaWUi",
+      "at": "2026-12-03T18:46:04.743Z"
+    }
+  }
+]

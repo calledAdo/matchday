@@ -1,0 +1,1 @@
+export const reserve = `INSERT INTO claim_attempts(wallet,last_attempt) VALUES($1,to_timestamp($2::float8/1000)) ON CONFLICT(wallet) DO UPDATE SET last_attempt=excluded.last_attempt WHERE claim_attempts.last_attempt<excluded.last_attempt-interval '30 seconds' RETURNING wallet`;

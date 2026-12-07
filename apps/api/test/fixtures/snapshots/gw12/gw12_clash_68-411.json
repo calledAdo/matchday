@@ -1,0 +1,141 @@
+{
+  "eventLive": [
+    {
+      "explain": [
+        {
+          "fixture": 115,
+          "stats": [
+            {
+              "identifier": "minutes",
+              "points": 2,
+              "points_modification": 0,
+              "value": 90
+            },
+            {
+              "identifier": "goals_scored",
+              "points": 5,
+              "points_modification": 0,
+              "value": 1
+            },
+            {
+              "identifier": "bonus",
+              "points": 3,
+              "points_modification": 0,
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "id": 68,
+      "modified": false,
+      "stats": {
+        "assists": 0,
+        "bonus": 3,
+        "bps": 38,
+        "can_auto_sub_in": true,
+        "can_auto_sub_out": false,
+        "clean_sheets": 0,
+        "clearances_blocks_interceptions": 1,
+        "creativity": "30.4",
+        "defensive_contribution": 5,
+        "expected_assists": "0.20",
+        "expected_goal_involvements": "0.57",
+        "expected_goals": "0.37",
+        "expected_goals_conceded": "1.60",
+        "goals_conceded": 1,
+        "goals_scored": 1,
+        "ict_index": "10.6",
+        "in_dreamteam": false,
+        "influence": "44.2",
+        "minutes": 90,
+        "own_goals": 0,
+        "penalties_missed": 0,
+        "penalties_saved": 0,
+        "played": true,
+        "recoveries": 3,
+        "red_cards": 0,
+        "saves": 0,
+        "starts": 1,
+        "tackles": 1,
+        "threat": "31.0",
+        "total_points": 10,
+        "yellow_cards": 0
+      }
+    },
+    {
+      "explain": [
+        {
+          "fixture": 111,
+          "stats": [
+            {
+              "identifier": "minutes",
+              "points": 2,
+              "points_modification": 0,
+              "value": 90
+            },
+            {
+              "identifier": "goals_scored",
+              "points": 4,
+              "points_modification": 0,
+              "value": 1
+            },
+            {
+              "identifier": "bonus",
+              "points": 3,
+              "points_modification": 0,
+              "value": 3
+            }
+          ]
+        }
+      ],
+      "id": 411,
+      "modified": false,
+      "stats": {
+        "assists": 0,
+        "bonus": 3,
+        "bps": 36,
+        "can_auto_sub_in": true,
+        "can_auto_sub_out": false,
+        "clean_sheets": 0,
+        "clearances_blocks_interceptions": 3,
+        "creativity": "1.7",
+        "defensive_contribution": 8,
+        "expected_assists": "0.03",
+        "expected_goal_involvements": "0.40",
+        "expected_goals": "0.37",
+        "expected_goals_conceded": "1.95",
+        "goals_conceded": 2,
+        "goals_scored": 1,
+        "ict_index": "7.9",
+        "in_dreamteam": false,
+        "influence": "43.4",
+        "minutes": 90,
+        "own_goals": 0,
+        "penalties_missed": 0,
+        "penalties_saved": 0,
+        "played": true,
+        "recoveries": 4,
+        "red_cards": 0,
+        "saves": 0,
+        "starts": 1,
+        "tackles": 1,
+        "threat": "34.0",
+        "total_points": 9,
+        "yellow_cards": 0
+      }
+    }
+  ],
+  "gw": 12,
+  "resolution": {
+    "a": 68,
+    "b": 411,
+    "gw": 12,
+    "rule": "a_gt_b_strict",
+    "source": "event_live.total_points",
+    "type": "player_points_compare"
+  },
+  "sources": [
+    "https://fantasy.premierleague.com/api/event/12/live/"
+  ],
+  "specId": "gw12:clash:68-411"
+}

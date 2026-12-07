@@ -1,0 +1,29 @@
+{
+  "name": "web",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "dev": "next dev -p 3130",
+    "build": "next build",
+    "start": "next start -p 3130"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/wallet-adapter-base": "^0.9.28",
+    "@solana/wallet-adapter-solflare": "^0.6.34",
+    "@solana/web3.js": "^1.99.0",
+    "bs58": "^6.0.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "tweetnacl": "^1.0.3",
+    "@matchday/core": "workspace:*",
+    "@matchday/chain": "workspace:*",
+    "@matchday/fpl": "workspace:*"
+  }
+}

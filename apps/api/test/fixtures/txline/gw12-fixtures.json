@@ -1,0 +1,86 @@
+{
+  "gw": 12,
+  "mapped": [
+    {
+      "fplFixtureId": 119,
+      "txFixtureId": 18146920,
+      "kickoff": "2026-11-27T20:00:00Z",
+      "home": "Nott'm Forest",
+      "away": "Chelsea",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 117,
+      "txFixtureId": 18147062,
+      "kickoff": "2026-11-28T15:00:00Z",
+      "home": "Leeds",
+      "away": "Coventry City",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 118,
+      "txFixtureId": 18147064,
+      "kickoff": "2026-11-28T15:00:00Z",
+      "home": "Man Utd",
+      "away": "Brentford",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 116,
+      "txFixtureId": 18146918,
+      "kickoff": "2026-11-28T17:30:00Z",
+      "home": "Ipswich Town",
+      "away": "Aston Villa",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 114,
+      "txFixtureId": 18146919,
+      "kickoff": "2026-11-29T12:00:00Z",
+      "home": "Everton",
+      "away": "Liverpool",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 112,
+      "txFixtureId": 18147061,
+      "kickoff": "2026-11-29T14:05:00Z",
+      "home": "Brighton",
+      "away": "Newcastle",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 113,
+      "txFixtureId": 18146966,
+      "kickoff": "2026-11-29T14:05:00Z",
+      "home": "Crystal Palace",
+      "away": "Hull City",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 115,
+      "txFixtureId": 18147060,
+      "kickoff": "2026-11-29T14:05:00Z",
+      "home": "Fulham",
+      "away": "Bournemouth",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 120,
+      "txFixtureId": 18146969,
+      "kickoff": "2026-11-29T14:05:00Z",
+      "home": "Sunderland",
+      "away": "Spurs",
+      "homeParticipant": 1
+    },
+    {
+      "fplFixtureId": 111,
+      "txFixtureId": 18146967,
+      "kickoff": "2026-11-29T16:30:00Z",
+      "home": "Arsenal",
+      "away": "Man City",
+      "homeParticipant": 1
+    }
+  ],
+  "unmapped": []
+}

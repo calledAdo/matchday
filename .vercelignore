@@ -1,0 +1,22 @@
+# Never upload secrets or local-only files
+.secrets
+.local
+.env
+.env.*
+!.env.example
+AGENTS.md
+design
+docs
+llmtimeline
+data
+.pnpm-store
+**/node_modules
+**/.next
+**/*.tsbuildinfo
+# The API runs on our server, not Vercel
+apps/api/scripts
+apps/api/seed
+apps/api/test
+apps/api/src
+apps/api/Dockerfile
+apps/api/docker-compose.yml

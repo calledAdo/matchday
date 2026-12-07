@@ -1,0 +1,257 @@
+[
+  {
+    "specId": "gw14:clash:68-411",
+    "marketId": 149919640907636,
+    "marketPda": "DL3PNd7g5cWgpUikFFKoSFSzabUiJN7uLemHyB5KNCu9",
+    "question": "GW14: Tavernier outscores Haaland?",
+    "kind": "captain_clash",
+    "circle": "global",
+    "initialPriceBps": 4853,
+    "endTs": 1796507700,
+    "endTsOnChain": 1796507700,
+    "seedUsdc": 250,
+    "createdAt": "2026-12-03T16:31:42.633Z",
+    "txSig": "3Z9u87QBtQq1BzL9JjsJbzcXGZ9Y8kLpoW57o7T6xEoVgoT36ndY9BnZPpdf4t6PAQnSDLwRfwyte98QxVBzRz59"
+  },
+  {
+    "specId": "gw14:clash:79-411",
+    "marketId": 177714807460288,
+    "marketPda": "6MWwyH1mxKg4TfoBfPCzq6SiEs7kbRP4r1VmGJ8j8KYk",
+    "question": "GW14: Evanilson outscores Haaland?",
+    "kind": "captain_clash",
+    "circle": "global",
+    "initialPriceBps": 5239,
+    "endTs": 1796507700,
+    "endTsOnChain": 1796507700,
+    "seedUsdc": 250,
+    "createdAt": "2026-12-03T16:31:44.719Z",
+    "txSig": "3F6kZ7CLy1qpK5YdwJnX5BjQ1sbWMSmg96EiUWADbQmrtxfj2CVoAP2moZ5jTZfi8KdbFyXfyW2eXouBHywD2Uoc"
+  },
+  {
+    "specId": "gw14:clash:68-79",
+    "marketId": 38267639908268,
+    "marketPda": "CeXhgLJZQUzRRHEKDaxkc7iomzrTonpkSH8di4QNvbPn",
+    "question": "GW14: Tavernier outscores Evanilson?",
+    "kind": "captain_clash",
+    "circle": "global",
+    "initialPriceBps": 4206,
+    "endTs": 1796489700,
+    "endTsOnChain": 1796489701,
+    "seedUsdc": 250,
+    "createdAt": "2026-12-03T16:31:46.905Z",
+    "txSig": "3ZGik4VVS7hkbctSpgNhLF3gW1i1BW6bDpxots6QpxkE3oVnf5Li9FAcW1QBsdooTJfvbKqF24X4qoRktEwtDmZD"
+  },
+  {
+    "specId": "gw14:player_over:411",
+    "marketId": 162785757398351,
+    "marketPda": "4TtASPAgQDsJtNWuRHL3cMfabhwFxvih6bvZ54bdqrbu",
+    "question": "GW14: Haaland over 5.5 pts?",
+    "kind": "player_over",
+    "circle": "global",
+    "initialPriceBps": 4690,
+    "endTs": 1796507700,
+    "endTsOnChain": 1796507701,
+    "seedUsdc": 250,
+    "createdAt": "2026-12-03T16:31:49.149Z",
+    "txSig": "3Nb3Vd5X9VECsS4RjHbDD3VWfbNYDnn557jEVBaQeJmZJ583mUJXrNB5PoSGErzkVKKEBMunodvm1Upwo3AyU7V1"
+  },
+  {
+    "specId": "gw14:gw_avg:53.5",
+    "marketId": 21792092808781,
+    "marketPda": "F9vfVVwyDmHqhhLtYiEfLB9KdpCNLdzinHciA2m4G9oM",
+    "question": "GW14: average over 53.5?",
+    "kind": "gw_average_over",
+    "circle": "global",
+    "initialPriceBps": 5055,
+    "endTs": 1796581500,
+    "endTsOnChain": 1796581501,
+    "seedUsdc": 250,
+    "createdAt": "2026-12-03T16:31:51.387Z",
+    "txSig": "GDhwBySYgGbDDXrmaNH1RkmB6wNnZdxEDwyUPzVTg7AfaY8rrn14MzBpXR3jYT3TNZqeh94vHSYVozbcXocbDAF"
+  },
+  {
+    "specId": "gw14:gw_highest:128.5",
+    "marketId": 111830753273324,
+    "marketPda": "9NrK3Nx9WFyz9vDyctb9pN5JwjVNsHiPeLEH42XSaN8L",
+    "question": "GW14: top score over 128.5?",
+    "kind": "gw_highest_over",
+    "circle": "global",
+    "initialPriceBps": 5022,
+    "endTs": 1796581500,
+    "endTsOnChain": 1796581500,
+    "seedUsdc": 250,
+    "createdAt": "2026-12-03T16:31:54.169Z",
+    "txSig": "4GJtEhLuRb22GhL3t8mbcda7QEbYwPs8c24KsaLk3YELbyXhCyM9zupU1S7235AbNP82YSch8mp8dJwwGpE12hpv"
+  },
+  {
+    "specId": "gw14:cm:low-ownership-club:template-xi-vs-differential-xi",
+    "marketId": 107884666140302,
+    "marketPda": "YHD8zW59rGxAuKCWmaNsbfNFmCD9iUCehZh3ZZgG3Lh",
+    "question": "GW14: Template XI vs Differential XI",
+    "kind": "curator_matchup",
+    "circle": "global",
+    "matchup": {
+      "gw": 14,
+      "curatorId": "low-ownership-club",
+      "format": "xi",
+      "a": {
+        "name": "Template XI",
+        "color": "#4FB3FF",
+        "away": "#F4F6FF",
+        "players": [
+          1,
+          115,
+          8,
+          4,
+          112,
+          124,
+          40,
+          68,
+          366,
+          411,
+          166
+        ],
+        "captain": 411
+      },
+      "b": {
+        "name": "Differential XI",
+        "color": "#FF6A1F",
+        "away": "#8A5CFF",
+        "players": [
+          529,
+          87,
+          445,
+          598,
+          332,
+          95,
+          52,
+          336,
+          183,
+          271,
+          170
+        ]
+      },
+      "title": "The crowd’s team vs the underdog."
+    },
+    "initialPriceBps": 2446,
+    "endTs": 1796581500,
+    "seedUsdc": 100,
+    "createdAt": "2026-12-04T22:11:58.141Z",
+    "txSig": "J3BVoe99F1rGZCpn838Lu1JfbZ6h36ZphKAFzpcLLa8TL27UFvA42obRuGtth8LXWqSLYPtWXqHKxTqyPtufj3Q",
+    "endTsOnChain": 1796581501
+  },
+  {
+    "specId": "gw14:cm:budget-baller:haaland-2-vs-evanilson-silva",
+    "marketId": 137670156490410,
+    "marketPda": "7Px8zmAz5UZr2xNwdaTPzMFezVYCDRpH95z7JemtSswU",
+    "question": "GW14: Haaland ×2 vs Evanilson + Silva",
+    "kind": "curator_matchup",
+    "circle": "global",
+    "matchup": {
+      "gw": 14,
+      "curatorId": "budget-baller",
+      "format": "duel",
+      "a": {
+        "name": "Haaland ×2",
+        "color": "#4FB3FF",
+        "away": "#F4F6FF",
+        "players": [
+          411
+        ],
+        "captain": 411
+      },
+      "b": {
+        "name": "Evanilson + Silva",
+        "color": "#D92B2B",
+        "away": "#FFB020",
+        "players": [
+          79,
+          566
+        ]
+      },
+      "title": "One captain or two Cherries?"
+    },
+    "initialPriceBps": 4066,
+    "endTs": 1796507700,
+    "seedUsdc": 100,
+    "createdAt": "2026-12-04T22:12:00.389Z",
+    "txSig": "4JnmEginxYJHbdA9VrUzpsphDDWko3MQ1uRbkqgusG7bHBTiMgf3AngYqAbXFdXsURrPK4B8eZdNTXqdwpJx22Nb",
+    "endTsOnChain": 1796507700
+  },
+  {
+    "specId": "gw14:cm:budget-baller:five-4-5m-defenders-vs-bruno-palmer",
+    "marketId": 64470597369743,
+    "marketPda": "GTPatmJxy6dr1FjhkKeV3onSp2XyMtkkmz4HZT8jVDmr",
+    "question": "GW14: Five £4.5m defenders vs Bruno + Palmer",
+    "kind": "curator_matchup",
+    "circle": "global",
+    "matchup": {
+      "gw": 14,
+      "curatorId": "budget-baller",
+      "format": "five",
+      "a": {
+        "name": "Five £4.5m defenders",
+        "color": "#16C060",
+        "away": "#4FB3FF",
+        "players": [
+          598,
+          279,
+          88,
+          539,
+          656
+        ]
+      },
+      "b": {
+        "name": "Bruno + Palmer",
+        "color": "#F4F6FF",
+        "away": "#D92B2B",
+        "players": [
+          426,
+          154
+        ]
+      },
+      "title": "£22.5m of defenders vs £19m of creators."
+    },
+    "initialPriceBps": 9522,
+    "endTs": 1796572500,
+    "seedUsdc": 100,
+    "createdAt": "2026-12-04T22:12:02.343Z",
+    "txSig": "3rHV9WNJfdU3CyJcfdWFAZNJR94fGvGp64aZVKRKPkZmpHuh8RbwbQKnd72t2Z1AyidtzeKrX8igwz4tusHF7h5q",
+    "endTsOnChain": 1796572500
+  },
+  {
+    "specId": "gw14:cm:matchday:haaland-vs-evanilson",
+    "marketId": 268911368655955,
+    "marketPda": "DPTFERdp52Tjr7wrmFSAwxietgTm44gYWhVpB55yXDpo",
+    "question": "GW14: Haaland vs Evanilson",
+    "kind": "curator_matchup",
+    "circle": "global",
+    "matchup": {
+      "gw": 14,
+      "curatorId": "matchday",
+      "format": "duel",
+      "a": {
+        "name": "Haaland",
+        "color": "#4FB3FF",
+        "away": "#F4F6FF",
+        "players": [
+          411
+        ]
+      },
+      "b": {
+        "name": "Evanilson",
+        "color": "#D92B2B",
+        "away": "#FF6A1F",
+        "players": [
+          79
+        ]
+      }
+    },
+    "initialPriceBps": 3974,
+    "endTs": 1796507700,
+    "seedUsdc": 100,
+    "createdAt": "2026-12-04T22:12:04.329Z",
+    "txSig": "2toj5spsoRrHp7wNnyTKu65b5EeSVemgNGhvAHmKuNv2yKRY6F5msjYvzekj6teTPsD4LGMto2xg2UPMHyGtjz9T",
+    "endTsOnChain": 1796507700
+  }
+]

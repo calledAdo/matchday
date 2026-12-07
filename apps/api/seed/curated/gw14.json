@@ -1,0 +1,6 @@
+[
+  {"gw":14,"curatorId":"low-ownership-club","format":"xi","a":{"name":"Template XI","color":"#4FB3FF","away":"#F4F6FF","players":[1,115,8,4,112,124,40,68,366,411,166],"captain":411},"b":{"name":"Differential XI","color":"#FF6A1F","away":"#8A5CFF","players":[529,87,445,598,332,95,52,336,183,271,170]}},
+  {"gw":14,"curatorId":"budget-baller","format":"duel","a":{"name":"Haaland ×2","color":"#4FB3FF","away":"#F4F6FF","players":[411],"captain":411},"b":{"name":"Evanilson + Silva","color":"#D92B2B","away":"#FFB020","players":[79,566]}},
+  {"gw":14,"curatorId":"budget-baller","format":"five","a":{"name":"Five £4.5m defenders","color":"#16C060","away":"#4FB3FF","players":[598,279,88,539,656]},"b":{"name":"Bruno + Palmer","color":"#F4F6FF","away":"#D92B2B","players":[426,154]}},
+  {"gw":14,"curatorId":"matchday","format":"duel","a":{"name":"Haaland","color":"#4FB3FF","away":"#F4F6FF","players":[411]},"b":{"name":"Evanilson","color":"#D92B2B","away":"#FF6A1F","players":[79]}}
+]

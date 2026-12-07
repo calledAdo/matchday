@@ -1,0 +1,1 @@
+ALTER TABLE lp_events ALTER COLUMN shares DROP NOT NULL;

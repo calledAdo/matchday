@@ -1,0 +1,6 @@
+[
+  {"id":"low-ownership-club","name":"Low Ownership Club","initials":"LO","avatar":"#FF6A1F","bio":"Under five percent owned? Go on, tell us more.","owner":"","featured":true},
+  {"id":"budget-baller","name":"Budget Baller","initials":"BB","avatar":"#16C060","bio":"Found a starter for £4.5m. Lunch is on me.","owner":"","featured":true},
+  {"id":"touchline-theory","name":"Touchline Theory","initials":"TT","avatar":"#8A5CFF","bio":"Hear me out before you bench him.","owner":"","featured":false},
+  {"id":"matchday","name":"Matchday","initials":"MD","avatar":"#4FB3FF","bio":"We brought the fixtures. You bring the takes.","owner":"","featured":false,"house":true}
+]

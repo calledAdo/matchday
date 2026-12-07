@@ -1,0 +1,48 @@
+{
+  "18146967": {
+    "fplFixtureId": 111,
+    "txFixtureId": 18146967,
+    "finalised": true,
+    "seq": 969,
+    "finalisedTs": 1795977125673,
+    "txGoals": {
+      "home": 2,
+      "away": 2
+    },
+    "fplGoals": {
+      "home": 2,
+      "away": 2
+    },
+    "goalsMatch": true,
+    "fixtureProof": {
+      "validated": true,
+      "unitsConsumed": 269347,
+      "rootsPda": "Ey3vNHAGAY7wQQYjzTDViNqYQYFz4jvtUqgLmzhZq2Yb",
+      "snapshotTs": 1795953600000
+    },
+    "ok": true
+  },
+  "18147060": {
+    "fplFixtureId": 115,
+    "txFixtureId": 18147060,
+    "finalised": true,
+    "seq": 1216,
+    "finalisedTs": 1795968469078,
+    "txGoals": {
+      "home": 1,
+      "away": 2
+    },
+    "fplGoals": {
+      "home": 1,
+      "away": 2
+    },
+    "goalsMatch": true,
+    "fixtureProof": {
+      "validated": true,
+      "unitsConsumed": 269310,
+      "rootsPda": "Ey3vNHAGAY7wQQYjzTDViNqYQYFz4jvtUqgLmzhZq2Yb",
+      "snapshotTs": 1795953600000
+    },
+    "ok": true
+  }
+}

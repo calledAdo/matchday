@@ -1,0 +1,229 @@
+[
+ {
+  "gw": 15,
+  "curatorId": "matchday",
+  "format": "duel",
+  "title": "The two best players in the game, one armband.",
+  "a": {
+   "name": "Haaland",
+   "color": "#4FB3FF",
+   "away": "#F4F6FF",
+   "players": [
+    411
+   ]
+  },
+  "b": {
+   "name": "Wirtz",
+   "color": "#D92B2B",
+   "away": "#FFB020",
+   "players": [
+    366
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "matchday",
+  "format": "duel",
+  "title": "Same pitch, same afternoon. Whose striker?",
+  "a": {
+   "name": "Isak",
+   "color": "#D92B2B",
+   "away": "#FFB020",
+   "players": [
+    379
+   ]
+  },
+  "b": {
+   "name": "Calvert-Lewin",
+   "color": "#F4F6FF",
+   "away": "#2F6BFF",
+   "players": [
+    346
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "low-ownership-club",
+  "format": "xi",
+  "title": "The crowd's team vs the 2% club.",
+  "a": {
+   "name": "Template XI",
+   "color": "#4FB3FF",
+   "away": "#F4F6FF",
+   "players": [
+    1,
+    115,
+    8,
+    4,
+    112,
+    124,
+    40,
+    68,
+    366,
+    411,
+    166
+   ],
+   "captain": 411
+  },
+  "b": {
+   "name": "Differential XI",
+   "color": "#FF6A1F",
+   "away": "#8A5CFF",
+   "players": [
+    529,
+    598,
+    87,
+    332,
+    472,
+    183,
+    52,
+    95,
+    211,
+    295,
+    271
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "low-ownership-club",
+  "format": "duel",
+  "title": "3% owned, top-three form. Still a punt?",
+  "a": {
+   "name": "McBurnie",
+   "color": "#F4F6FF",
+   "away": "#0FB5A0",
+   "players": [
+    295
+   ]
+  },
+  "b": {
+   "name": "Evanilson",
+   "color": "#D92B2B",
+   "away": "#FFB020",
+   "players": [
+    79
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "budget-baller",
+  "format": "duel",
+  "title": "£9m of defenders vs one £15.7m striker.",
+  "a": {
+   "name": "Two £4.5m defenders",
+   "color": "#16C060",
+   "away": "#4FB3FF",
+   "players": [
+    598,
+    88
+   ]
+  },
+  "b": {
+   "name": "Haaland",
+   "color": "#4FB3FF",
+   "away": "#F4F6FF",
+   "players": [
+    411
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "budget-baller",
+  "format": "trio",
+  "title": "Three £5m mids vs the Liverpool engine room.",
+  "a": {
+   "name": "Three £5m mids",
+   "color": "#FFB020",
+   "away": "#16C060",
+   "players": [
+    183,
+    52,
+    211
+   ]
+  },
+  "b": {
+   "name": "Wirtz + Szoboszlai",
+   "color": "#D92B2B",
+   "away": "#B3284D",
+   "players": [
+    366,
+    368
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "touchline-theory",
+  "format": "trio",
+  "title": "Home clean sheet or away goals at Selhurst?",
+  "a": {
+   "name": "Brighton's back three",
+   "color": "#4FB3FF",
+   "away": "#F4F6FF",
+   "players": [
+    109,
+    115,
+    504
+   ]
+  },
+  "b": {
+   "name": "United's front three",
+   "color": "#D92B2B",
+   "away": "#FFB020",
+   "players": [
+    426,
+    428,
+    427
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "touchline-theory",
+  "format": "duel",
+  "title": "Two number tens, two very different fixtures.",
+  "a": {
+   "name": "Barnes",
+   "color": "#F4F6FF",
+   "away": "#0FB5A0",
+   "players": [
+    453
+   ]
+  },
+  "b": {
+   "name": "Gibbs-White",
+   "color": "#D92B2B",
+   "away": "#B3284D",
+   "players": [
+    480
+   ]
+  }
+ },
+ {
+  "gw": 15,
+  "curatorId": "touchline-theory",
+  "format": "duel",
+  "title": "Chelsea at the Etihad: who decides it?",
+  "a": {
+   "name": "Palmer",
+   "color": "#2F6BFF",
+   "away": "#F4F6FF",
+   "players": [
+    154
+   ]
+  },
+  "b": {
+   "name": "Cherki",
+   "color": "#4FB3FF",
+   "away": "#0FB5A0",
+   "players": [
+    399
+   ]
+  }
+ }
+]
