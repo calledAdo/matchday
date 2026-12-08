@@ -2,17 +2,23 @@
 
 **Fantasy Premier League, head to head, with real prices.**
 
-Curators build two teams of real FPL players and put them against each other: *"Template XI vs
-Differential XI"*, *"Haaland (C) vs Evanilson + Silva"*, *"£22.5m of defenders vs £19m of
-creators"*. Traders back the side they think will score more official FPL points this gameweek.
-Matchday calculates the opening quote. After publication, traders buy and sell on the
-[PREDICT pm-AMM](https://predict-pm-amm.dev) on Solana.
+**What if Chelsea had signed the other five?** A Chelsea fan account could pick five current
+Premier League players the club was linked with and five it actually signed. Which five will
+score more Fantasy Premier League (FPL) points this weekend?
+
+On Matchday, a **curator** turns a football opinion into a market. They choose the players on
+each side, put their name to the matchup and fund its opening pool. Fans can see both lineups
+and their opening prices on a shareable card, then back either side. Each player earns points
+in their real fixture. The official gameweek totals decide the outcome.
 
 **[Try Matchday on devnet](https://matchday-lime-two.vercel.app) · [Watch the 3:32 demo](https://youtu.be/nWFjZjgjzA0)**
 
-In the demo, Touchline Five picks two five-a-side teams, seeds the market with 25 devnet tokens,
-and publishes it. A second wallet spends 5 tokens on **Differential Five or tie** and receives
-5.36 shares. The trade receipt and the position under **Me → Bets** show the result.
+**One curator market you can inspect today.** In GW15, Touchline Five put five popular picks
+up against five differentials. Matchday priced Template Five at 10.95¢ to win and Differential
+Five at 89.05¢ to win or tie. The curator seeded the market with 25 devnet tokens. In the
+demo, a second wallet spends 5 tokens on **Differential Five or tie** and receives 5.36
+shares. The receipt and the position under **Me → Bets** show the trade.
+[Open the market](https://matchday-lime-two.vercel.app/m/gw15%3Acm%3Atouchline-five%3Atemplate-five-vs-differential-five-2) · [See the card fans can share](https://matchday-lime-two.vercel.app/share/market/gw15%3Acm%3Atouchline-five%3Atemplate-five-vs-differential-five-2/card.png)
 
 The demo uses mUSDC, the devnet collateral. Matchday creates a browser play wallet for new users.
 To use your own wallet, select **Connect Solflare** in the top-right corner. **Me → Wallet**
@@ -24,7 +30,7 @@ We built Matchday for the Solana **Perps and Prediction Markets** hackathon in D
 
 ## Contents
 
-1. [The problem](#the-problem)
+1. [Who creates the market?](#who-creates-the-market)
 2. [How Matchday works](#how-matchday-works)
 3. [Why the pm-AMM](#why-the-pm-amm)
 4. [Curators and who pays for liquidity](#curators-and-who-pays-for-liquidity)
@@ -37,22 +43,24 @@ We built Matchday for the Solana **Perps and Prediction Markets** hackathon in D
 
 ---
 
-## The problem
+## Who creates the market?
 
-FPL has **11 million+ managers**, and every one of them argues every week: *is the template
-right, is the differential worth it, is Haaland worth the captaincy at 76% ownership?* Those
-arguments live in group chats and on podcasts, and they never get settled with anything at stake.
+Football influencers already have places where fans debate their picks. Matchday gives a
+streamer a way to play out one of those debates over a weekend. Before kickoff, the streamer
+asks the chat to pick three United midfielders to take on the streamer's three Arsenal
+defenders. They publish the six names and the opening prices while everyone is watching.
+When the stream resumes on Sunday, both sides can point to the same score.
 
-Existing prediction markets don't serve this:
+Other curators bring different kinds of football knowledge. An FPL analyst can publish five
+low-ownership picks against the five most managers favour, so readers can follow the analyst’s
+weekly call player by player. A pundit might argue on a podcast that Arsenal’s back three
+will outscore Liverpool’s front three. A football punter who expects a low-scoring weekend could build a different
+market around the same Arsenal defenders, this time putting them up against three popular
+captaincy picks. Followers can judge that call against the opening price.
 
-- **They list the wrong questions.** Big platforms list match results. FPL managers care about
-  *player points*, *captains* and *their picks against the crowd's*.
-- **Long-tail questions have no liquidity.** A market on "these 5 cheap defenders vs Bruno +
-  Palmer" will never attract an order-book market maker.
-- **Nobody curates.** Open market creation fills up with junk; closed creation can't keep up with
-  the thousands of debates FPL produces each week.
-
-Matchday's wedge: **team-vs-team FPL matchups, built by curators, priced at open by Matchday, and traded on an AMM designed for exactly this shape of outcome.**
+Each market carries its curator’s name. Fans can follow the curator into the next gameweek,
+and the curator can earn a share of fees when people trade. Seeding the pool puts their own
+capital at risk and gives the first fan a price they can act on immediately.
 
 ---
 
@@ -92,6 +100,12 @@ Team B. A player who doesn't play scores 0. No free-text questions, no human jud
 ---
 
 ## Why the pm-AMM
+
+**Who quotes the first fan a price?** Touchline Five could bring an audience to a new
+matchup, but its first buyer still needed someone to take the other side. The curator’s deposit
+funded the pool, Matchday’s player projections set the opening quote, and the PREDICT pm-AMM
+on Solana let the buyer trade against that liquidity immediately. Subsequent buys and sells
+move the pool price. [PREDICT pm-AMM](https://predict-pm-amm.dev)
 
 The pm-AMM models a binary outcome as the sign of a score at a deadline. If the current
 score difference is `s` and the remaining change has standard deviation `σ√(T − t)`, the
