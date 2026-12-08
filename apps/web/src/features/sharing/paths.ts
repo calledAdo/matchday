@@ -1,9 +1,7 @@
-export type ShareKind = 'market' | 'curator';
-
-export function sharePaths(kind: ShareKind, id: string) {
+export function sharePaths(id: string) {
   const segment = encodeURIComponent(id);
   return {
-    page: `/${kind === 'market' ? 'm' : 'c'}/${segment}`,
-    image: `/share/${kind}/${segment}/card.png`,
+    page: `/m/${segment}`,
+    image: `/share/market/${segment}/card.png`,
   };
 }

@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { gwOfSpec, marketLabels } from '@matchday/core/app/market-meta';
-import type { Curator } from '@matchday/core/curators/types';
 import type { RegistryEntry } from '@matchday/core/markets/registry-types';
 import { resolved } from '@matchday/core/ui/colors';
-import { sharePaths, type ShareKind } from './paths';
+import { sharePaths } from './paths';
 
 async function load<T>(resource: string, id: string): Promise<T | null> {
   if (!id || id.length > 256 || /[/\\]/.test(id) || id === '.' || id === '..') return null;
@@ -17,13 +16,7 @@ async function load<T>(resource: string, id: string): Promise<T | null> {
   return response.json();
 }
 
-export async function cardData(kind: ShareKind, id: string) {
-  if (kind === 'curator') {
-    const curator = await load<Curator>('curators', id);
-    if (!curator) return null;
-    return { kind, title: curator.name, description: curator.bio || `Explore matchups curated by ${curator.name}.`,
-      avatar: curator.avatar, initials: curator.initials } as const;
-  }
+export async function cardData(id: string) {
   const market = await load<RegistryEntry>('markets', id);
   if (!market) return null;
   const gw = gwOfSpec(market.specId);
@@ -36,19 +29,19 @@ export async function cardData(kind: ShareKind, id: string) {
     { name: labels.no + (sidedTie ? ' or tie' : ''), price: (10000 - market.initialPriceBps) / 100, color: colors.b.hex },
   ];
   const label = [gw && `GW ${gw}`, market.matchup?.format.toUpperCase() ?? labels.tag].filter(Boolean).join('  /  ');
-  return { kind, title, label, sides, description: `Opening prices · ${sides.map(s => s.name + ' ' + s.price.toFixed(1) + '¢').join(' · ')}` } as const;
+  return { title, label, sides, description: `Opening prices · ${sides.map(s => s.name + ' ' + s.price.toFixed(1) + '¢').join(' · ')}` } as const;
 }
 
-export async function shareMetadata(kind: ShareKind, id: string): Promise<Metadata> {
+export async function shareMetadata(id: string): Promise<Metadata> {
   // Keep the existing client page usable during an API outage.
-  const card = await cardData(kind, id).catch(() => null);
+  const card = await cardData(id).catch(() => null);
   if (!card) return {};
   const request = await headers();
   const host = request.get('host');
   if (!host) return {};
   const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host);
   const origin = `${local ? 'http' : 'https'}://${host}`;
-  const paths = sharePaths(kind, id);
+  const paths = sharePaths(id);
   const title = `${card.title} · Matchday`;
   const description = card.description;
   const image = { url: new URL(paths.image, origin).href, width: 1200, height: 630, alt: card.title + ' — ' + description };
