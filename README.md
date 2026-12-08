@@ -2,14 +2,13 @@
 
 **Fantasy Premier League, head to head, with real prices.**
 
-**What if Chelsea had signed the other five?** A Chelsea fan account could pick five current
-Premier League players the club was linked with and five it actually signed. Which five will
-score more Fantasy Premier League (FPL) points this weekend?
+**Can five £4.5m defenders outscore Bruno + Palmer?** Matchday turns questions like this into
+markets. Two teams of real Premier League players go head to head, from a 1v1 duel to a full
+11v11. Each side has a live price, fans back the one they believe in, and official Fantasy Premier
+League (FPL) points decide the winner.
 
-On Matchday, a **curator** turns a football opinion into a market. They choose the players on
-each side, put their name to the matchup and fund its opening pool. Fans can see both lineups
-and their opening prices on a shareable card, then back either side. Each player earns points
-in their real fixture. The official gameweek totals decide the outcome.
+Matchday calculates the opening price. **Curators** choose the teams and fund the opening pool, and
+trading runs on the [PREDICT pm-AMM](https://predict-pm-amm.dev) on Solana.
 
 **[Try Matchday on devnet](https://matchday-lime-two.vercel.app) · [Watch the 3:32 demo](https://youtu.be/nWFjZjgjzA0)**
 
@@ -30,37 +29,67 @@ We built Matchday for the Solana **Perps and Prediction Markets** hackathon in D
 
 ## Contents
 
-1. [Who creates the market?](#who-creates-the-market)
-2. [How Matchday works](#how-matchday-works)
-3. [Why the pm-AMM](#why-the-pm-amm)
-4. [Curators and who pays for liquidity](#curators-and-who-pays-for-liquidity)
-5. [Fees: the 50 / 40 / 10 split](#fees-the-50--40--10-split)
-6. [Settlement you can check](#settlement-you-can-check)
-7. [How deeply we use the sponsor stack](#how-deeply-we-use-the-sponsor-stack)
-8. [Why Solana](#why-solana)
-9. [Running locally](#running-locally)
-10. [What's next](#whats-next)
+1. [The problem](#the-problem)
+2. [The markets](#the-markets)
+3. [Who creates the market?](#who-creates-the-market)
+4. [How Matchday works](#how-matchday-works)
+5. [Why the pm-AMM](#why-the-pm-amm)
+6. [Curators and who pays for liquidity](#curators-and-who-pays-for-liquidity)
+7. [Fees: the 50 / 40 / 10 split](#fees-the-50--40--10-split)
+8. [Settlement you can check](#settlement-you-can-check)
+9. [How deeply we use the sponsor stack](#how-deeply-we-use-the-sponsor-stack)
+10. [Why Solana](#why-solana)
+11. [Running locally](#running-locally)
+12. [What's next](#whats-next)
+
+---
+
+## The problem
+
+FPL has more than 11 million managers. They think in player points, captains and bargains against
+big names, while prediction markets mostly list match winners. Niche fantasy questions rarely
+attract anyone to quote a price, so the arguments stay in group chats and on podcasts.
+
+---
+
+## The markets
+
+Every market asks one thing: **which team scores more FPL points this gameweek?**
+
+| Format | Players | GW15 example | Opening price |
+|---|---|---|---|
+| **Duel** | 1 v 1 | Palmer vs Cherki | 49¢ / 51¢ |
+| **Trio** | Up to 3 a side | Brighton's back three vs United's front three | 56¢ / 44¢ |
+| **Five** | Up to 5 a side | Template Five vs Differential Five | 11¢ / 89¢ |
+| **XI** | 11 v 11, in a valid formation | Template XI vs Differential XI | 25¢ / 75¢ |
+
+- **Trio and Five sides can be uneven.** In GW14, five £4.5m defenders took on Bruno + Palmer and
+  won 27–21. The opening price accounts for the difference.
+- **Outside duels, a captain scores double.**
+- **Small margins matter.** GW14's Template XI vs Differential XI finished 46–47.
+- **Positions stay tradable.** Fans can sell before the market ends, using live points and the
+  market price to decide.
+- **Markets can be shared** with a card showing both lineups and the opening prices.
 
 ---
 
 ## Who creates the market?
 
-Football influencers already have places where fans debate their picks. Matchday gives a
-streamer a way to play out one of those debates over a weekend. Before kickoff, the streamer
-asks the chat to pick three United midfielders to take on the streamer's three Arsenal
-defenders. They publish the six names and the opening prices while everyone is watching.
-When the stream resumes on Sunday, both sides can point to the same score.
+A new market needs people who care about the question and money to trade against. A curator brings
+one or both:
 
-Other curators bring different kinds of football knowledge. An FPL analyst can publish five
-low-ownership picks against the five most managers favour, so readers can follow the analyst’s
-weekly call player by player. A pundit might argue on a podcast that Arsenal’s back three
-will outscore Liverpool’s front three. A football punter who expects a low-scoring weekend could build a different
-market around the same Arsenal defenders, this time putting them up against three popular
-captaincy picks. Followers can judge that call against the opening price.
+- **An audience.** A streamer lets chat pick three United midfielders to face their three Arsenal
+  defenders. An FPL analyst puts five low-ownership picks against the five most managers favour.
+- **Capital.** A market maker can choose a matchup fans will argue over, size the pool and fund it.
+  There is no order book to run: one deposit quotes both sides.
 
-Each market carries its curator’s name. Fans can follow the curator into the next gameweek,
-and the curator can earn a share of fees when people trade. Seeding the pool puts their own
-capital at risk and gives the first fan a price they can act on immediately.
+Curators earn half of the creator fee, plus a share for their liquidity, and anyone can deepen the
+pool. Their money is at risk: in our [pessimistic test](research/pm-amm-fit/), a curator who is the
+only funder of a near-even five-a-side market, with 25 mUSDC added 72 hours before kickoff, needs
+about 760 mUSDC of trading to break even.
+
+Curators don't set the odds and can't settle their own markets. They can trade them, and names
+aren't verified yet. [Fees](#fees-the-50--40--10-split) · [Liquidity](#curators-and-who-pays-for-liquidity)
 
 ---
 
@@ -176,7 +205,7 @@ the matchup interesting, while projected points determined its opening price.
 
 | Mechanism | Why it doesn't fit FPL matchups |
 |---|---|
-| **Order book** (CLOB) | Needs professional market makers on every market. Hundreds of curator matchups a week will never get quotes; most books would be empty. |
+| **Order book** (CLOB) | Someone must keep posting and updating orders on every matchup, so most niche books would sit empty. Here, one deposit quotes both sides. |
 | **LMSR** | Fixed liquidity parameter, and the subsidiser's worst-case loss is built in. No natural way to thin liquidity as fixtures finish. |
 | **CPMM** (x·y=k) | Its constant-product curve spreads liquidity across the price range and keeps quoting as expiry approaches. In a binary market the pool can end up holding mostly the losing token. |
 | **Parimutuel pool** | No live price and no exit: you can't sell when your player is subbed off at half time. No price discovery during the gameweek. |
@@ -194,11 +223,8 @@ The curator funds the opening pool with at least 25 mUSDC by default and pays th
 cost. Matchday estimates that cost before signing. The deposit gives the first trader liquidity
 and makes the curator eligible for a share of fees.
 
-There is a practical reason for asking the curator to seed it. The person proposing
-“five cheap defenders versus Bruno and Palmer” may already have an audience for that debate.
-They can give those fans a tradable market immediately. If few people trade, the curator
-still bears the creation cost and liquidity risk. If the matchup draws sustained trading,
-the curator shares in the fees that activity generates.
+If few people trade, the curator still bears the creation cost and the liquidity risk.
+[Who curates, and what it takes to pay off](#who-creates-the-market)
 
 ### One transaction, two signers, three jobs
 
@@ -281,7 +307,8 @@ flowchart TD
   markets it creates itself, on the same terms as any curator.
 
 **Example.** A matchup trades 5,000 USDC. Traders pay 100 USDC in fees: 50 to PREDICT, 50 to the
-creator fee. Of that 50: curator 25, LPs 20, house 5. If the curator is the only LP, they get 45.
+creator fee. Of that 50: curator 25, LPs 20, house 5. If the curator is the only LP, they get 45,
+before any loss on the pool.
 
 The ledger runs in integer micro-USDC. Claims are signed by the wallet, rate-limited, reserved in
 the database *before* the payout is sent, and safe to retry: a claim can't be paid twice, and a
@@ -399,6 +426,7 @@ For checks, run `pnpm lint`, `pnpm typecheck` and `pnpm test`.
 ## What's next
 
 - **Manager callouts and Google sign-in** are in development for V5. The released builder lets one curator pick both teams and seed the market.
+- **Verified curator profiles,** and a visible label when a curator trades their own market.
 - **Season-long curator leaderboards:** volume, accuracy of fair prices, fees earned.
 - **Multi-outcome matchups** ("which of these four teams scores most?") on pm-AMM groups.
 - **Crowd-funded liquidity** through pm-AMM commitment vaults, once vaults distribute LP shares.
