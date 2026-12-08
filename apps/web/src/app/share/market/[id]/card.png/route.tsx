@@ -1,10 +1,20 @@
 import { ImageResponse } from 'next/og';
-import { cardData } from '../../../../../features/sharing/card-data';
+import font from '../../../../../features/sharing/font/BarlowCondensed-Bold.json';
+import { LineupCard } from '../../../../../features/sharing/lineup-card';
+import { cardData, lineupData } from '../../../../../features/sharing/card-data';
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const card = await cardData(id);
   if (!card) return new Response(null, { status: 404 });
+  const lineup = await lineupData(card);
+  if (lineup) {
+    return new ImageResponse(<LineupCard card={card} lineup={lineup}/>, {
+      width: 1200, height: 630,
+      fonts: [{ name: 'Barlow', data: Buffer.from(font.base64, 'base64'), weight: 700 }],
+      headers: { 'Cache-Control': 'public, max-age=60, s-maxage=60' },
+    });
+  }
   const lime = '#D7FF3A';
   return new ImageResponse(
     <div style={{ display:'flex', flexDirection:'column', justifyContent:'space-between', width:'100%', height:'100%',
@@ -21,7 +31,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
             {card.sides.map((side, index) => <div key={index} style={{ display:'flex', flexDirection:'column', width:532, padding:'18px 24px',
               borderTop:'6px solid ' + side.color, background:'#1A2350' }}>
               <span style={{ fontSize:25, lineClamp:1 }}>{side.name}</span>
-              <span style={{ fontSize:54, fontWeight:700 }}>{side.price.toFixed(1)}¢</span>
+              <span style={{ fontSize:54, fontWeight:700 }}>{side.price}¢</span>
             </div>)}
           </div>
         </div>
