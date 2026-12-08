@@ -1,4 +1,5 @@
 "use client";
+import { ShareButton } from "../sharing/share-button";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Builder } from "../builder/builder";
@@ -47,6 +48,7 @@ export function Profile({ id }: { id: string }) {
           <p className="profile-stats"><span className="num">{theirs.length}</span> matchups · GW{gw}{volume!==null && ` · ${volume.toFixed(2)} ${network.currency} volume`}{shares?.length && fees!==undefined ? ` · ${Number(formatUsdc(fees)).toFixed(2)} ${network.currency} fees earned` : null}</p>
         </div>
         <div className="profile-actions">
+          <ShareButton kind="curator" id={id} title={person.name}/>
           {own ? (
             <Link className="btn primary" href={`/c/${id}?tab=create`}>+ Create matchup</Link>
           ) : (

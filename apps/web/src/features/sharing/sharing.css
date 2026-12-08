@@ -1,0 +1,17 @@
+.share-dialog {
+  width: min(580px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+  white-space: normal;
+}
+.share-dialog[open] { display: grid; gap: 16px; }
+.share-dialog::backdrop { background: #050817bf; }
+.share-dialog img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+.share-dialog h2 { margin: 0; }
+.share-dialog p { overflow-wrap: anywhere; user-select: text; }
